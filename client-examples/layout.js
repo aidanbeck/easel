@@ -4,7 +4,7 @@
 */
 
 import Theatre from '../src/Theatre.js';
-import { Point, Circle, Rectangle } from '../src/Shape.js';
+import { Point, Circle, Rectangle, Triangle } from '../src/Shape.js';
 
 // Theatre Setup
 const canvasElement = document.getElementById("theatre");
@@ -47,6 +47,8 @@ function mouseDown(event) {
     // Create New Shape
     if (event.button === 0) { // left click
         tracedShape = new Rectangle(x, y, 0, 0);
+    } else if (event.button === 1) { // middle click
+        tracedShape = new Triangle(x, y, 0, 0);
     } else { // right click;
         tracedShape = new Circle(x, y, 0);
     }
@@ -73,8 +75,8 @@ function moveSelectedShape(x, y) {
     selectedShape.x = x;
     selectedShape.y = y;
 
-    // Center Rectangle Around XY
-    if (selectedShape instanceof Rectangle) {
+    // Center Rectangle and Triangle Around XY
+    if (selectedShape instanceof Rectangle || selectedShape instanceof Triangle) {
         selectedShape.x -= selectedShape.w / 2;
         selectedShape.y -= selectedShape.h / 2;
     }
@@ -86,7 +88,7 @@ function moveTracedShape(x, y) {
         tracedShape.r = tracedShape.distance(tracedShape, {x: x, y: y});
     }
 
-    if (tracedShape instanceof Rectangle) {
+    if (tracedShape instanceof Rectangle || tracedShape instanceof Triangle) {
         tracedShape.w = x - tracedShape.x;
         tracedShape.h = y - tracedShape.y;
     }
@@ -122,6 +124,16 @@ function drawShape(shape, fill = true) {
     if (shape instanceof Rectangle) {
         fill && ctx.fillRect(shape.x, shape.y, shape.w, shape.h);
         !fill && ctx.strokeRect(shape.x, shape.y, shape.w, shape.h); 
+    }
+    if (shape instanceof Triangle) {
+
+        ctx.beginPath();
+        ctx.moveTo(shape.x, shape.y);
+        ctx.lineTo(shape.x + shape.w, shape.y);
+        ctx.lineTo(shape.x + shape.w, shape.y + shape.h);
+        ctx.lineTo(shape.x, shape.y);
+        fill && ctx.fill();
+        !fill && ctx.stroke();
     }
 }
 
