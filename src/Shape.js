@@ -24,20 +24,25 @@ class Shape {
 
     rectanglesOverlap(rectangleA, rectangleB) {
         
-        // this could be done beforehand? could it be unneeded>?
-        let leftRectangle = rectangleA;
-        let rightRectangle = rectangleB;
-        let topRectangle = rectangleA;
-        let bottomRectangle = rectangleB;
+        let leftRectangle;
+        let rightRectangle;
+        let topRectangle;
+        let bottomRectangle;
 
         if (rectangleA.x > rectangleB.x) {
             leftRectangle = rectangleB;
             rightRectangle = rectangleA;
+        } else {
+            leftRectangle = rectangleA;
+            rightRectangle = rectangleB;
         }
 
         if (rectangleA.y > rectangleB.y) {
             topRectangle = rectangleB;
             bottomRectangle = rectangleA;
+        } else {
+            topRectangle = rectangleA;
+            bottomRectangle = rectangleB;
         }
 
         const horizontalOverlap = leftRectangle.x + leftRectangle.w >= rightRectangle.x;
@@ -101,6 +106,10 @@ class Shape {
 
     pointTriangleOverlap(point, triangle) {
 
+        // I allow triangles to have negative widths and heights to represent rotations.
+        // Because of this, the bounding box collision has to be more complicated than a rectangle's, which I normalize to always have positive dimensions.
+        // In the future, it might make sense to allow rectangles to have negative dimensions as well.
+        
         let horizontalOverlap;
         let verticalOverlap;
 
@@ -109,7 +118,7 @@ class Shape {
         } else {
             horizontalOverlap = point.x <= triangle.x && point.x >= triangle.x + triangle.w;
         }
-
+        
         if (triangle.h > 0) {
             verticalOverlap = point.y >= triangle.y && point.y <= triangle.y + triangle.h;
         } else {
