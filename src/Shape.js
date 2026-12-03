@@ -166,7 +166,8 @@ class Shape {
 
     rectangleTriangleOverlap(rectangle, triangle) {
 
-        if (!this.rectanglesOverlap(rectangle, triangle.getRectangularBoundary())) { return false; } // Rectangle exists beyond rectangle boundary
+        const triangleRectangularBoundary = triangle.getRectangularBoundary();
+        if (!this.rectanglesOverlap(rectangle, triangleRectangularBoundary)) { return false; } // Rectangle exists beyond rectangle boundary
 
         if (this.pointRectangleOverlap(triangle, rectangle) ||
             this.pointRectangleOverlap({ x: triangle.x + triangle.w, y: triangle.y }, rectangle) ||
@@ -179,8 +180,17 @@ class Shape {
             this.pointTriangleOverlap({ x: rectangle.x, y: rectangle.y + rectangle.h }, triangle) // bottom left
         ) { return true; } // Triangle collides with Rectangle corner
 
-        // TODO: both triangle sides exist within rectangle width sides
-        // TODO: both triangle top and bottom exist within rectangle top and bottom
+        // Check how triangles overlap.
+        // This works some of the time, but is far from fool proof.
+        // It should be reworked
+        const triangleVerticallyCrossesRectangle = triangleRectangularBoundary.y < rectangle.y && triangleRectangularBoundary.y + triangleRectangularBoundary.h > rectangle.y + rectangle.h
+        const triangleHorizontallyCrossesRectangle = triangleRectangularBoundary.x < rectangle.x && triangleRectangularBoundary.x + triangleRectangularBoundary.w > rectangle.x + rectangle.w
+        const rectangleVerticallyCrossesTriangle = rectangle.y < triangleRectangularBoundary.y && rectangle.y + rectangle.h > triangleRectangularBoundary.y + triangleRectangularBoundary.h
+        const rectangleHorizontallyCrossesTriangle = rectangle.x < triangleRectangularBoundary.x && rectangle.x + rectangle.w > triangleRectangularBoundary.x + triangleRectangularBoundary.w
+        
+        if (triangleVerticallyCrossesRectangle && rectangleHorizontallyCrossesTriangle) { return true; }
+        if (rectangleHorizontallyCrossesTriangle && triangleVerticallyCrossesRectangle) { return true; }
+
         return false;
     }
 
