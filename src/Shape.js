@@ -106,7 +106,10 @@ class Shape {
 
     trianglesOverlap(triangleA, triangleB) {
 
-        if (!this.rectanglesOverlap(triangleA.getRectangularBoundary(), triangleB.getRectangularBoundary())) { return false; } // boundaries do not collide
+        const boundaryA = triangleA.getRectangularBoundary();
+        const boundaryB = triangleB.getRectangularBoundary(); 
+       
+        if (!this.rectanglesOverlap(boundaryA, boundaryB)) { return false; } // boundaries do not collide
 
         if (this.pointTriangleOverlap(triangleA, triangleB) ||
             this.pointTriangleOverlap({ x: triangleA.x + triangleA.w, y: triangleA.y }, triangleB) ||
@@ -118,8 +121,19 @@ class Shape {
             this.pointTriangleOverlap({ x: triangleB.x + triangleB.w, y: triangleB.y + triangleB.h }, triangleA)
         ) { return true; } // Rectangle collides with a Triangle corner
 
-        // TODO detect if straight edges of triangles overlap eachother
-
+        const aHorizontalEdgeY = triangleA.y;
+        const aVerticalEdgeX = triangleA.x + triangleA.w;
+        const bHorizontalEdgeY = triangleB.y;
+        const bVerticalEdgeX = triangleB.x + triangleB.w;
+        
+        // TriangleA crosses TriangleB 
+        if (aHorizontalEdgeY >= boundaryB.y && aHorizontalEdgeY <= boundaryB.y + boundaryB.h && boundaryA.x <= boundaryB.x && boundaryA.x + boundaryA.w >= boundaryB.x + boundaryB.w) { return true; }
+        if (aVerticalEdgeX >= boundaryB.x && aVerticalEdgeX <= boundaryB.x + boundaryB.w && boundaryA.y <= boundaryB.y && boundaryA.y + boundaryA.h >= boundaryB.y + boundaryB.h) { return true; }
+        
+        // TriangleB crosses TriangleA
+        if (bHorizontalEdgeY >= boundaryA.y && bHorizontalEdgeY <= boundaryA.y + boundaryA.h && boundaryB.x <= boundaryA.x && boundaryB.x + boundaryB.w >= boundaryA.x + boundaryA.w) { return true; }
+        if (bVerticalEdgeX >= boundaryB.x && bVerticalEdgeX <= boundaryA.x + boundaryA.w && boundaryB.y <= boundaryA.y && boundaryB.y + boundaryB.h >= boundaryA.y + boundaryA.h) { return true; }
+        
         return false;
     }
 
