@@ -104,6 +104,25 @@ class Shape {
         return false;
     }
 
+    trianglesOverlap(triangleA, triangleB) {
+
+        if (!this.rectanglesOverlap(triangleA.getRectangularBoundary(), triangleB.getRectangularBoundary())) { return false; } // boundaries do not collide
+
+        if (this.pointTriangleOverlap(triangleA, triangleB) ||
+            this.pointTriangleOverlap({ x: triangleA.x + triangleA.w, y: triangleA.y }, triangleB) ||
+            this.pointTriangleOverlap({ x: triangleA.x + triangleA.w, y: triangleA.y + triangleA.h }, triangleB)
+        ) { return true; } // Triangle A corner collides with Triangle B 
+        
+        if (this.pointTriangleOverlap(triangleB, triangleA) ||
+            this.pointTriangleOverlap({ x: triangleB.x + triangleB.w, y: triangleB.y }, triangleA) ||
+            this.pointTriangleOverlap({ x: triangleB.x + triangleB.w, y: triangleB.y + triangleB.h }, triangleA)
+        ) { return true; } // Rectangle collides with a Triangle corner
+
+        // TODO detect if straight edges of triangles overlap eachother
+
+        return false;
+    }
+
     pointTriangleOverlap(point, triangle) {
 
         if (!this.pointRectangleOverlap(point, triangle.getRectangularBoundary())) { return false; } // Point exists beyond rectangle boundary
@@ -221,7 +240,7 @@ class Circle extends Shape {
         if (otherShape instanceof Point) { return this.pointCircleOverlap(otherShape, this); }
         if (otherShape instanceof Circle) { return this.circlesOverlap(this, otherShape); }
         if (otherShape instanceof Rectangle) { return this.circleRectangleOverlap(this, otherShape); }
-        if (otherShape instanceof Circle) { return this.circleTriangleOverlap(this, otherShape); }
+        if (otherShape instanceof Triangle) { return this.circleTriangleOverlap(this, otherShape); }
     }
 }
 
@@ -284,7 +303,7 @@ class Triangle extends Shape {
         if (otherShape instanceof Point) { return this.pointTriangleOverlap(otherShape, this); }
         if (otherShape instanceof Circle) { return this.circleTriangleOverlap(otherShape, this); }
         if (otherShape instanceof Rectangle) { return this.rectangleTriangleOverlap(otherShape, this); }
-        // TODO Triangle Support
+        if (otherShape instanceof Triangle) { return this.trianglesOverlap(this, otherShape); }
     }
 
 }
