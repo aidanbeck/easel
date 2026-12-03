@@ -132,7 +132,7 @@ class Shape {
         
         // TriangleB crosses TriangleA
         if (bHorizontalEdgeY >= boundaryA.y && bHorizontalEdgeY <= boundaryA.y + boundaryA.h && boundaryB.x <= boundaryA.x && boundaryB.x + boundaryB.w >= boundaryA.x + boundaryA.w) { return true; }
-        if (bVerticalEdgeX >= boundaryB.x && bVerticalEdgeX <= boundaryA.x + boundaryA.w && boundaryB.y <= boundaryA.y && boundaryB.y + boundaryB.h >= boundaryA.y + boundaryA.h) { return true; }
+        if (bVerticalEdgeX >= boundaryA.x && bVerticalEdgeX <= boundaryA.x + boundaryA.w && boundaryB.y <= boundaryA.y && boundaryB.y + boundaryB.h >= boundaryA.y + boundaryA.h) { return true; }
         
         return false;
     }
