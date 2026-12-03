@@ -106,27 +106,7 @@ class Shape {
 
     pointTriangleOverlap(point, triangle) {
 
-        // I allow triangles to have negative widths and heights to represent rotations.
-        // Because of this, the bounding box collision has to be more complicated than a rectangle's, which I normalize to always have positive dimensions.
-        // In the future, it might make sense to allow rectangles to have negative dimensions as well.
-        
-        let horizontalOverlap;
-        let verticalOverlap;
-
-        if (triangle.w > 0) {
-            horizontalOverlap = point.x >= triangle.x && point.x <= triangle.x + triangle.w;
-        } else {
-            horizontalOverlap = point.x <= triangle.x && point.x >= triangle.x + triangle.w;
-        }
-        
-        if (triangle.h > 0) {
-            verticalOverlap = point.y >= triangle.y && point.y <= triangle.y + triangle.h;
-        } else {
-            verticalOverlap = point.y <= triangle.y && point.y >= triangle.y + triangle.h;
-        }
-
-        // If beyond rectangular bounds, it can't be a collision.
-        if (!horizontalOverlap || !verticalOverlap) { return false; }
+        if (!this.pointRectangleOverlap(point, triangle.getRectangularBoundary())) { return false; } // Point exists beyond rectangle boundary
 
         const relativePointX = point.x - triangle.x;
         const relativePointY = point.y - triangle.y;
