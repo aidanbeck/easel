@@ -311,6 +311,12 @@ class Triangle extends Shape {
         return { x, y, w, h}
     }
 
+    flip() { // Flips which side of the hypotenuse is solid
+        this.x += this.w;
+        this.y += this.h;
+        this.w = -this.w;
+        this.h = -this.h;
+    }
 
     overlaps(otherShape) {
         if (this == otherShape) { return; }
