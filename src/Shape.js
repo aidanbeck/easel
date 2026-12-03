@@ -154,8 +154,8 @@ class Shape {
         //   a
         // Angle: from slope perpendicular to Triangle
 
-        const angle = Math.atan(-triangle.w / triangle.h);
-        if (triangle.w < 0) { angle += Math.PI } // invert if slope is to the left of circle
+        let angle = Math.atan(-triangle.w / triangle.h);
+        if (triangle.w < 0) { angle += Math.PI } // invert angle if slope is to the left of circle
         const h = circle.r;
         const a = Math.cos(angle) * h;
         const o = Math.sin(angle) * h;
