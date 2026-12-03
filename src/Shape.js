@@ -121,9 +121,16 @@ class Shape {
     }
 
     circleTriangleOverlap(circle, triangle) {
-        // Check if circle even collides with rectangular boundary
-        if (!this.circleRectangleOverlap(circle, triangle.getRectangularBoundary())) { return false; }
 
+        if (!this.circleRectangleOverlap(circle, triangle.getRectangularBoundary())) { return false; } // Circle exists beyond rectangle boundary
+        if (this.pointTriangleOverlap(circle, triangle)) { return true; } // Circle center exists within rectangle 
+        
+        if (this.pointCircleOverlap(triangle, circle) ||
+            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y}, circle) ||
+            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y + triangle.h}, circle)
+        ) { return true; } // Circle collides with a corner
+
+        // Circle collides with a straight edge
         const negativeNegative = triangle.w < 0 && triangle.h < 0; //  |_  \
         const positiveNegative = triangle.w > 0 && triangle.h < 0; //  _|  /
         const negativePositive = triangle.w < 0 && triangle.h > 0; //  |‾  /
@@ -134,50 +141,27 @@ class Shape {
         const circleLeft = circle.x < triangle.x + triangle.w;
         const circleRight = circle.x > triangle.x + triangle.w;
 
-        // Collides with flat edges
         if (negativeNegative && (circleAbove || circleLeft)) { return true; }
         if (positiveNegative && (circleAbove || circleRight)) { return true; }
         if (negativePositive && (circleBelow || circleLeft)) { return true; }
         if (positivePositive && (circleBelow || circleRight)) { return true; }
 
-        // Collides with corners
-        if (
-            this.pointCircleOverlap(triangle, circle) ||
-            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y}, circle) ||
-            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y + triangle.h}, circle)
-        ) {
-            return true;
-        }
-
+        // Circle collides with the hypotenuse
+        //  . <- Point on circle closest to hypotenuse
         //  |\
-        // o| \r
-        //  |__\x,y
-        //    a
+        // o| \h <- Circle radius
+        //  |__\.<- Circle x,y
+        //   a
+        // Angle: from slope perpendicular to Triangle
 
-        // our hypotenuse will equal the circle's radius
-        // get angle of perpendicular slope
-        // get A and O from angle and radius
-        // circle.x + A, circle.y + O is the point closest to the triangle
-        // check that point to determine the collision
-
-        const perpendicularSlope = -triangle.w / triangle.h;
-        let angle = Math.atan(perpendicularSlope);
-        if (triangle.w < 0) { angle += Math.PI } // invert if width is negative, and therefore the slope is to the left of the circle  |_\  |‾/  
-        const a = Math.cos(angle) * circle.r;
-        const o = Math.sin(angle) * circle.r;
-
-        const point = { x: circle.x + a, y: circle.y + o};
-        const pointCollides = this.pointTriangleOverlap(point, triangle);
-        if (!pointCollides) { return false; }
-
-
-        // return safe location for circle to be
-
-        const slope = triangle.h / triangle.w;
-
-        const hypotenusePointY = slope * (point.x - triangle.x) + 0;
-
-        return {x: point.x - (a*1.2), y: triangle.y + hypotenusePointY - (o*1.5) } // HACK: returns x,y for eligable circle. This can be used to avoid collision jitter.
+        const angle = Math.atan(-triangle.w / triangle.h);
+        if (triangle.w < 0) { angle += Math.PI } // invert if slope is to the left of circle
+        const h = circle.r;
+        const a = Math.cos(angle) * h;
+        const o = Math.sin(angle) * h;
+        
+        const pointOnCircleClosestToTriangle = { x: circle.x + a, y: circle.y + o};
+        return this.pointTriangleOverlap(pointOnCircleClosestToTriangle, triangle);
     }
 
     distance(pointA, pointB) {
