@@ -126,8 +126,8 @@ class Shape {
         if (this.pointTriangleOverlap(circle, triangle)) { return true; } // Circle center exists within rectangle 
         
         if (this.pointCircleOverlap(triangle, circle) ||
-            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y}, circle) ||
-            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y + triangle.h}, circle)
+            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y }, circle) ||
+            this.pointCircleOverlap({ x: triangle.x + triangle.w, y: triangle.y + triangle.h }, circle)
         ) { return true; } // Circle collides with a corner
 
         // Circle collides with a straight edge
@@ -162,6 +162,26 @@ class Shape {
         
         const pointOnCircleClosestToTriangle = { x: circle.x + a, y: circle.y + o};
         return this.pointTriangleOverlap(pointOnCircleClosestToTriangle, triangle);
+    }
+
+    rectangleTriangleOverlap(rectangle, triangle) {
+
+        if (!this.rectanglesOverlap(rectangle, triangle.getRectangularBoundary())) { return false; } // Rectangle exists beyond rectangle boundary
+
+        if (this.pointRectangleOverlap(triangle, rectangle) ||
+            this.pointRectangleOverlap({ x: triangle.x + triangle.w, y: triangle.y }, rectangle) ||
+            this.pointRectangleOverlap({ x: triangle.x + triangle.w, y: triangle.y + triangle.h }, rectangle)
+        ) { return true; } // Rectangle collides with a Triangle corner
+
+        if (this.pointTriangleOverlap(rectangle, triangle) || // top left
+            this.pointTriangleOverlap({ x: rectangle.x + rectangle.w, y: rectangle.y }, triangle) || // top right
+            this.pointTriangleOverlap({ x: rectangle.x + rectangle.w, y: rectangle.y + rectangle.h }, triangle) || // bottom right
+            this.pointTriangleOverlap({ x: rectangle.x, y: rectangle.y + rectangle.h }, triangle) // bottom left
+        ) { return true; } // Triangle collides with Rectangle corner
+
+        // TODO: both triangle sides exist within rectangle width sides
+        // TODO: both triangle top and bottom exist within rectangle top and bottom
+        return false;
     }
 
     distance(pointA, pointB) {
@@ -222,7 +242,7 @@ class Rectangle extends Shape {
         if (otherShape instanceof Point) { return this.pointRectangleOverlap(otherShape, this); }
         if (otherShape instanceof Circle) { return this.circleRectangleOverlap(otherShape, this); }
         if (otherShape instanceof Rectangle) { return this.rectanglesOverlap(this, otherShape); }
-        // TODO triangle support
+        if (otherShape instanceof Triangle) { return this.rectangleTriangleOverlap(this, otherShape); }
     }
 }
 
@@ -256,7 +276,7 @@ class Triangle extends Shape {
         if (this == otherShape) { return; }
         if (otherShape instanceof Point) { return this.pointTriangleOverlap(otherShape, this); }
         if (otherShape instanceof Circle) { return this.circleTriangleOverlap(otherShape, this); }
-        // TODO Rectangle Support
+        if (otherShape instanceof Rectangle) { return this.rectangleTriangleOverlap(otherShape, this); }
         // TODO Triangle Support
     }
 
