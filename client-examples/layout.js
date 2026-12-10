@@ -26,7 +26,7 @@ theatre.addEventListener("contextmenu", (e) => e.preventDefault());
 // State
 let selectedShape = null;
 let tracedShape = null;
-const shapes = [];
+const shapes = []; 
 
 function mouseDown(event) {
 
@@ -107,34 +107,11 @@ function renderShapes() {
             if (shape.overlaps(otherShape)) { ctx.fillStyle = `crimson`; }
         }
 
-        drawShape(shape, true);
-        drawShape(shape, false);
+        shape.draw(ctx); //fill
+        shape.draw(ctx, false); // outline
     }
 
-    tracedShape && drawShape(tracedShape, false);
-}
-
-function drawShape(shape, fill = true) {
-    ctx.beginPath();
-    if (shape instanceof Circle) {
-        ctx.arc(shape.x, shape.y, shape.r, 0, Math.PI * 2);
-        fill && ctx.fill();
-        !fill && ctx.stroke();
-    }
-    if (shape instanceof Rectangle) {
-        fill && ctx.fillRect(shape.x, shape.y, shape.w, shape.h);
-        !fill && ctx.strokeRect(shape.x, shape.y, shape.w, shape.h); 
-    }
-    if (shape instanceof Triangle) {
-
-        ctx.beginPath();
-        ctx.moveTo(shape.x, shape.y);
-        ctx.lineTo(shape.x + shape.w, shape.y);
-        ctx.lineTo(shape.x + shape.w, shape.y + shape.h);
-        ctx.lineTo(shape.x, shape.y);
-        fill && ctx.fill();
-        !fill && ctx.stroke();
-    }
+    tracedShape && tracedShape.draw(ctx, false);
 }
 
 setInterval(renderShapes, 20);
