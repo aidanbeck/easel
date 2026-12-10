@@ -4,7 +4,6 @@
 */
 
 import Theatre from '../src/Theatre.js';
-import Texture from '../src/Texture.js';
 import StackModel from '../src/StackModel.js';
 
 // Theatre Setup
@@ -17,23 +16,15 @@ theatre.shorterDimensionConsistent = true;
 theatre.canvas.style.imageRendering = "pixelated"; // prevents pixel blurring
 theatre.canvas.style.backgroundColor = "grey";
 theatre.redraw = render;
+theatre.addEventListener("click", addCar);
 
 // Stack Models
-const jurassic = new StackModel(
-    new Texture('./client-examples/media/car.png', 38, -38/2, -87/2), // 38 wide, 87 tall, centered
-    42 // layers
-);
-
-const offroader = new StackModel(
-    new Texture('./client-examples/media/offroader.png', 32, -32/2, -64/2), // 32 wide, 64 tall, centered
-    32 // layers
-);
+const jurassic = new StackModel('./client-examples/media/car.png', 38, -38/2, -87/2); // 38 wide, 87 tall, centered
+const offroader = new StackModel('./client-examples/media/offroader.png', 32, -32/2, -64/2); // 32 wide, 64 tall, centered
 
 // State
-const cars = [];
-const stackModels = [offroader, jurassic];
-
-theatre.addEventListener("click", addCar);
+const cars = [{x: 0, y: 0, rotation: 0, stackModel: jurassic}];
+const stackModels = [jurassic, offroader];
 
 function addCar(event) {
     let {x, y} = theatre.getEventCoordinates(event);
@@ -54,11 +45,9 @@ setInterval(() => {
     for (let car of cars) car.rotation++;
 }, 10);
 
-// Render
 function render(callAnimationFrame = false) {
     ctx.clearRect(-theatre.canvas.width/2, -theatre.canvas.height/2, theatre.canvas.width, theatre.canvas.height);
     for (let car of cars) car.stackModel.draw(car.x, car.y, car.rotation, ctx);
-    
     callAnimationFrame && requestAnimationFrame(render);
 }
 render(true);
