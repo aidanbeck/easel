@@ -14,6 +14,7 @@
 | [Layout](demo.html?layout)       | a layout editor with collision detection leveraging the **Shapes** module.   |
 | [Aim](demo.html?aim)             | a platformer leveraging the **Keyboard** module. *- Keyboard Required*       |
 | [Hills](demo.html?hills)         | a 3D scene leveraging the **Terrain** module. *- Keyboard Required*          |
+| [Cars](demo.html?cars)           | a rotating 3D model viewer leveraging the **StackModel** module.             |
 
 <!-- | [Scene](demo.html?scene)         | an interative page leveraging the **Card** module.                           | -->
 <!-- | [Dancers](demo.html?dancers)     | an animation test leveraging the **Texture** module.                         | -->
@@ -29,6 +30,7 @@
 | Shape         | Overlap detection for Rectangles, Circles, and Points.             |
 | Velocity      | Make things move!                                                  |
 | Terrain       | Efficient 3D rendering for heightmaps.                             |
+| StackModel    | Shear rendering of 3D Voxel models.                                |
 | Messenger     | Client side websocket routing & handling.                          |
 | Switchboard   | Server side websocket routing handling.                            |
 | Card          | HyperCard inspired framework for interactive UI. *- In Development*|
