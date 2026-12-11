@@ -14,8 +14,11 @@ export default class PhysicsBody {
         const lastY = this.shape.y;
         let changeX = this.v.x;
         let changeY = this.v.y;
+
         this.v.moveObject(this.shape);
         
+        let collidingShape = null;
+
         for (const shape of shapes) {
             if (!shape.overlaps(this.shape)) { continue; }
 
@@ -26,6 +29,8 @@ export default class PhysicsBody {
 
             // Resolve collision on X axis
             while (shape.overlaps(this.shape)) {
+
+                collidingShape = shape;
 
                 // Reset to original position
                 this.shape.x = lastX;
@@ -44,6 +49,8 @@ export default class PhysicsBody {
 
             // Resolve collision on Y axis
             while (shape.overlaps(this.shape)) {
+
+                collidingShape = shape;
                 
                 this.shape.y = lastY; // Reset to original Y position 
                 
@@ -53,5 +60,7 @@ export default class PhysicsBody {
                 this.shape.y += changeY;
             }
         }
+
+        return collidingShape;
     }
 }
