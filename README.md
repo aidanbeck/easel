@@ -34,4 +34,4 @@
 | Messenger     | Client side websocket routing & handling.                          |
 | Switchboard   | Server side websocket routing handling.                            |
 | Card          | HyperCard inspired framework for interactive UI. *- In Development*|
-| PhysicsObject | Handles velocity upon collisions. *- In Development*               |
+| PhysicsBody   | Moves Shapes with Velocity and fixes positions following collisons.|
